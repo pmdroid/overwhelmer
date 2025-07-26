@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<requests>
+  <request>
+    <userId>1</userId>
+    <title>XML Test Post 1</title>
+    <body>This is a test post in XML format</body>
+  </request>
+  <request>
+    <userId>2</userId>
+    <title>XML Test Post 2</title>
+    <body>Another XML test post</body>
+  </request>
+</requests>

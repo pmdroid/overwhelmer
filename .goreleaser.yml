@@ -1,0 +1,100 @@
+project_name: overwhelmer
+
+before:
+  hooks:
+    - go mod tidy
+    - go generate ./...
+
+builds:
+  - binary: overwhelmer
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - windows
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    ignore:
+      - goos: windows
+        goarch: arm64
+    ldflags:
+      - -s -w
+      - -X main.version={{.Version}}
+      - -X main.commit={{.Commit}}
+      - -X main.date={{.Date}}
+
+archives:
+  - format: tar.gz
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- title .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else if eq .Arch "386" }}i386
+      {{- else }}{{ .Arch }}{{ end }}
+      {{- if .Arm }}v{{ .Arm }}{{ end }}
+    format_overrides:
+      - goos: windows
+        format: zip
+    files:
+      - README.md
+      - examples/**/*
+
+checksum:
+  name_template: 'checksums.txt'
+
+snapshot:
+  name_template: "{{ incpatch .Version }}-next"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+
+release:
+  github:
+    owner: pmdroid
+    name: overwhelmer
+  name_template: "Release {{.Version}}"
+  header: |
+    ## 🚀 Overwhelmer Release {{.Version}}
+    
+    > **⚠️ Prototype / Night Coding Project - Work in Progress**
+    
+    ### What's New
+  footer: |
+    ### Download
+    Choose the binary for your platform:
+    - **Linux (x86_64)**: `overwhelmer_Linux_x86_64.tar.gz`
+    - **Linux (arm64)**: `overwhelmer_Linux_arm64.tar.gz` 
+    - **macOS (Intel)**: `overwhelmer_Darwin_x86_64.tar.gz`
+    - **macOS (Apple Silicon)**: `overwhelmer_Darwin_arm64.tar.gz`
+    - **Windows**: `overwhelmer_Windows_x86_64.zip`
+    
+    ### Quick Start
+    ```bash
+    # Extract and run (Linux/macOS)
+    tar -xzf overwhelmer_*.tar.gz
+    ./overwhelmer --config examples/configs/example.yaml
+    ```
+    
+    ### Features
+    - HTTP, SQL, and Kafka load testing
+    - Rate limiting or concurrency modes  
+    - Pretty colored console output
+    - JSON/XML/SQL data formats
+  draft: false
+  prerelease: false
+
+brews:
+  - name: overwhelmer
+    homepage: https://github.com/pmdroid/overwhelmer
+    description: "Simple Go load testing tool for overwhelming systems"
+    license: MIT
+    install: |
+      bin.install "overwhelmer"
+    test: |
+      system "#{bin}/overwhelmer", "--version"

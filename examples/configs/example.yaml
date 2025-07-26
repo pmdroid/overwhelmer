@@ -1,0 +1,25 @@
+name: "http-load-test"
+plugin: "http"
+duration: "10s"
+requests_per_sec: 20
+
+data:
+  format: "json"
+  source: "./examples/data/requests.json"
+
+plugin_config:
+  http:
+    timeout: "30s"
+    uri: "https://example.com/api/endpoint"
+    method: "POST"
+    headers:
+      Content-Type: "application/json"
+      Authorization: Bearer TOKEN
+
+metrics:
+  interval: "1s"
+  reporter: "console"
+
+logging:
+  level: "info"
+  format: "console"

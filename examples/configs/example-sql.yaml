@@ -1,0 +1,25 @@
+name: "sql-load-test"
+plugin: "sql"
+duration: "10s"
+concurrency: 1
+
+data:
+  format: "raw"
+  source: "./examples/data/sample_queries.sql"
+
+plugin_config:
+  sql:
+    driver: "postgres"
+    uri: "host=localhost port=5432 user=postgres password=example dbname=testdb sslmode=disable"
+    timeout: "30s"
+    max_idle_connections: 15
+    max_open_connections: 50
+    connection_ttl: "5m"
+
+metrics:
+  output: ["console"]
+  interval: "1s"
+
+logging:
+  level: "trace"
+  format: "console"

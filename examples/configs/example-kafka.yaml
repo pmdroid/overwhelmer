@@ -1,0 +1,25 @@
+name: "kafka-load-test"
+plugin: "kafka"
+duration: "10s"
+requests_per_sec: 200
+
+data:
+  format: "json"
+  source: "./examples/data/requests.json"
+
+plugin_config:
+  kafka:
+    topic: "foo"
+    brokers: ["localhost:9092"]
+    username: "my-username" // optional, if authentication is required
+    password: "my-password" // supports only SCRAM-SHA-512
+    headers:
+      Content-Type: "application/json"
+
+metrics:
+  output: ["console"]
+  interval: "1s"
+
+logging:
+  level: "trace"
+  format: "console"
